@@ -1,0 +1,117 @@
+GPU          : NVIDIA GeForce RTX 4060 Laptop GPU  |  8.0 GB VRAM  |  24 SMs  |  Compute 8.9
+TF32 matmul  : True  |  cuDNN TF32: True  |  benchmark: True
+Using cuda device
+BF16 AMP enabled on mlp_extractor  ->  Ada tensor cores active.
+GPU pre-warm done.
+[after pre-warm] VRAM  alloc: 45 MB  |  reserved: 84 MB  |  total: 8188 MB
+Device       : cuda
+Envs (CPU)   : 16  (rollout collection runs on CPU cores)
+n_steps      : 32  ->  rollout buffer: 512  batch: 512
+Timesteps    : 64
+Epochs/update: 8
+Network      : [1024, 512, 256]  obs: 4080  actions: 73
+Environment  : TunisianBeloteTeamEnv  reward profile: conservative
+Controlled   : team 0  (opponents use heuristic auto-play)
+AMP (BF16)   : True   torch.compile: False
+
+NOTE: Environments run in CPU worker processes (SubprocVecEnv).
+      The GPU is used exclusively for the PPO network update step.
+      GPU utilisation will pulse high during updates, then drop
+      while CPUs collect the next rollout — this is expected.
+
+Logging to runs\tensorboard_smoke\MaskablePPO_6
+Eval num_timesteps=64, episode_reward=-1.32 +/- 0.00
+Episode length: 17.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 17       |
+|    mean_reward     | -1.32    |
+| time/              |          |
+|    total_timesteps | 64       |
+---------------------------------
+New best mean reward!
+Eval num_timesteps=128, episode_reward=-2.25 +/- 0.00
+Episode length: 20.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 20       |
+|    mean_reward     | -2.25    |
+| time/              |          |
+|    total_timesteps | 128      |
+---------------------------------
+Eval num_timesteps=192, episode_reward=-0.45 +/- 0.00
+Episode length: 20.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 20       |
+|    mean_reward     | -0.45    |
+| time/              |          |
+|    total_timesteps | 192      |
+---------------------------------
+New best mean reward!
+Eval num_timesteps=256, episode_reward=-1.03 +/- 0.00
+Episode length: 20.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 20       |
+|    mean_reward     | -1.03    |
+| time/              |          |
+|    total_timesteps | 256      |
+---------------------------------
+Eval num_timesteps=320, episode_reward=-1.32 +/- 0.00
+Episode length: 18.00 +/- 0.00
+-----------------------------------
+| belote/              |          |
+|    bid_value         | 100      |
+|    completed_rounds  | 16       |
+|    contract_success  | 0        |
+|    multiplier        | 4        |
+|    pass_out          | 0        |
+|    point_diff        | 562      |
+|    surmanche         | 0        |
+|    unannounced_capot | 0        |
+| eval/                |          |
+|    mean_ep_length    | 18       |
+|    mean_reward       | -1.32    |
+| time/                |          |
+|    total_timesteps   | 320      |
+-----------------------------------
+Eval num_timesteps=384, episode_reward=-1.24 +/- 0.00
+Episode length: 18.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 18       |
+|    mean_reward     | -1.24    |
+| time/              |          |
+|    total_timesteps | 384      |
+---------------------------------
+Eval num_timesteps=448, episode_reward=-1.25 +/- 0.00
+Episode length: 18.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 18       |
+|    mean_reward     | -1.25    |
+| time/              |          |
+|    total_timesteps | 448      |
+---------------------------------
+Eval num_timesteps=512, episode_reward=-1.22 +/- 0.00
+Episode length: 18.00 +/- 0.00
+---------------------------------
+| eval/              |          |
+|    mean_ep_length  | 18       |
+|    mean_reward     | -1.22    |
+| time/              |          |
+|    total_timesteps | 512      |
+---------------------------------
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 18       |
+|    ep_rew_mean     | -1.16    |
+| time/              |          |
+|    fps             | 293      |
+|    iterations      | 1        |
+|    time_elapsed    | 1        |
+|    total_timesteps | 512      |
+---------------------------------
+[after training] VRAM  alloc: 165 MB  |  reserved: 244 MB  |  total: 8188 MB
+Saved final model to runs\belote_detached_debug\final_model.zip

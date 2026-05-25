@@ -1,0 +1,22 @@
+GPU          : NVIDIA GeForce RTX 4060 Laptop GPU  |  8.0 GB VRAM  |  24 SMs  |  Compute 8.9
+TF32 matmul  : True  |  cuDNN TF32: True  |  benchmark: True
+Using cuda device
+BF16 AMP enabled on mlp_extractor  ->  Ada tensor cores active.
+GPU pre-warm done.
+[after pre-warm] VRAM  alloc: 45 MB  |  reserved: 84 MB  |  total: 8188 MB
+Device       : cuda
+Envs (CPU)   : 16  (rollout collection runs on CPU cores)
+n_steps      : 2048  ->  rollout buffer: 32,768  batch: 4096
+Timesteps    : 10,000,000
+Epochs/update: 8
+Network      : [1024, 512, 256]  obs: 4080  actions: 73
+Environment  : TunisianBeloteTeamEnv  reward profile: conservative
+Controlled   : team 0  (opponents use heuristic auto-play)
+AMP (BF16)   : True   torch.compile: False
+
+NOTE: Environments run in CPU worker processes (SubprocVecEnv).
+      The GPU is used exclusively for the PPO network update step.
+      GPU utilisation will pulse high during updates, then drop
+      while CPUs collect the next rollout — this is expected.
+
+Logging to runs\tensorboard\MaskablePPO_14

@@ -1,0 +1,53 @@
+GPU          : NVIDIA GeForce RTX 4060 Laptop GPU  |  8.0 GB VRAM  |  24 SMs  |  Compute 8.9
+TF32 matmul  : True  |  cuDNN TF32: True  |  benchmark: True
+Using cuda device
+BF16 AMP enabled on mlp_extractor  ->  Ada tensor cores active.
+GPU pre-warm done.
+[after pre-warm] VRAM  alloc: 45 MB  |  reserved: 84 MB  |  total: 8188 MB
+Device       : cuda
+Envs (CPU)   : 16  (rollout collection runs on CPU cores)
+n_steps      : 2048  ->  rollout buffer: 32,768  batch: 4096
+Timesteps    : 32,768
+Epochs/update: 8
+Network      : [1024, 512, 256]  obs: 4080  actions: 73
+Environment  : TunisianBeloteTeamEnv  reward profile: conservative
+Controlled   : team 0  (opponents use heuristic auto-play)
+AMP (BF16)   : True   torch.compile: False
+
+NOTE: Environments run in CPU worker processes (SubprocVecEnv).
+      The GPU is used exclusively for the PPO network update step.
+      GPU utilisation will pulse high during updates, then drop
+      while CPUs collect the next rollout — this is expected.
+
+Logging to runs\tensorboard_smoke\MaskablePPO_13
+Eval num_timesteps=32768, episode_reward=-1.84 +/- 0.54
+Episode length: 20.75 +/- 2.17
+-----------------------------------
+| belote/              |          |
+|    bid_value         | 150      |
+|    completed_rounds  | 1687     |
+|    contract_success  | 0        |
+|    multiplier        | 1        |
+|    pass_out          | 0        |
+|    point_diff        | 312      |
+|    surmanche         | 0        |
+|    unannounced_capot | 0        |
+| eval/                |          |
+|    mean_ep_length    | 20.8     |
+|    mean_reward       | -1.84    |
+| time/                |          |
+|    total_timesteps   | 32768    |
+-----------------------------------
+New best mean reward!
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 19.1     |
+|    ep_rew_mean     | -1.29    |
+| time/              |          |
+|    fps             | 3312     |
+|    iterations      | 1        |
+|    time_elapsed    | 9        |
+|    total_timesteps | 32768    |
+---------------------------------
+[after training] VRAM  alloc: 171 MB  |  reserved: 388 MB  |  total: 8188 MB
+Saved final model to runs\belote_v3_start_probe_rollout\final_model.zip

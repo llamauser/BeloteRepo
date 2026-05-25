@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BeloteRL Play</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>BeloteRL</h1>
+          <div id="statusLine" class="muted">Loading...</div>
+        </div>
+        <div class="controls">
+          <button id="newHumanBtn" type="button">Human vs Model</button>
+          <button id="newSelfBtn" type="button">Model Self-Play</button>
+          <button id="stepBtn" type="button">Step</button>
+          <button id="runBtn" type="button">Run</button>
+        </div>
+      </header>
+
+      <section class="score-strip">
+        <div>
+          <span class="label">N/S</span>
+          <strong id="team0Score">0</strong>
+          <span id="team0Tricks" class="muted">0 tricks</span>
+        </div>
+        <div>
+          <span class="label">E/W</span>
+          <strong id="team1Score">0</strong>
+          <span id="team1Tricks" class="muted">0 tricks</span>
+        </div>
+        <div>
+          <span class="label">Contract</span>
+          <strong id="contractText">none</strong>
+          <span id="doubleText" class="muted">plain</span>
+        </div>
+        <div>
+          <span class="label">Model</span>
+          <strong id="modelStatus">...</strong>
+        </div>
+      </section>
+
+      <section class="model-bar">
+        <span class="label">Switch Model</span>
+        <select id="modelSelect"><option value="">Scanning…</option></select>
+        <button id="loadModelBtn" type="button" class="primary">Load</button>
+        <button id="refreshModelsBtn" type="button" title="Rescan for new models">↻</button>
+      </section>
+
+      <section class="game-grid">
+        <div id="seat-0" class="seat seat-north"></div>
+        <div id="seat-1" class="seat seat-east"></div>
+        <div class="table">
+          <div class="table-title">Current Trick</div>
+          <div id="currentTrick" class="trick"></div>
+        </div>
+        <div id="seat-3" class="seat seat-west"></div>
+        <div id="seat-2" class="seat seat-south"></div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel">
+          <div class="panel-title">Legal Actions</div>
+          <div id="actionList" class="actions"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Auction</div>
+          <div id="auctionLog" class="log"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Cards Played</div>
+          <div id="playLog" class="log"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Last Actions</div>
+          <div id="lastLog" class="log"></div>
+        </div>
+      </section>
+
+      <section id="summary" class="summary hidden"></section>
+      <div id="toast" class="toast hidden"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
